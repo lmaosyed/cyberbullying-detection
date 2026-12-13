@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyberbullying Detection Console</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Cyberbullying Detection System</a>
+      <nav>
+        <a href="/">Feed</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="page-shell feed-page">
+      <section class="feed-hero">
+        <div class="hero-copy">
+          <h1>Cyberbullying Detection Console</h1>
+          <p>Analyze social comments, tune detection sensitivity, and moderate harmful activity.</p>
+        </div>
+        <div class="load-panel" id="datasetControls">
+          <label for="sortMode">Feed order</label>
+          <div class="load-row">
+            <select id="sortMode">
+              <option value="default">Original order</option>
+              <option value="highest">Highest toxicity</option>
+              <option value="lowest">Lowest toxicity</option>
+            </select>
+            <button id="loadComments">Load feed</button>
+          </div>
+          <button id="manualMode" class="secondary full-button">Manual testing</button>
+        </div>
+      </section>
+
+      <section id="datasetMode">
+        <section class="analysis-bar">
+          <label>
+            Threshold <strong id="thresholdValue">0.50</strong>
+            <input id="threshold" type="range" min="0.3" max="0.9" value="0.5" step="0.01" />
+          </label>
+          <button id="analyze">Analyze</button>
+        </section>
+
+        <section id="summary" class="summary-grid"></section>
+        <section id="feed" class="feed" aria-live="polite"></section>
+      </section>
+
+      <section id="manualPanel" class="manual-screen hidden">
+        <div class="manual-top">
+          <div>
+            <h2>Manual Testing</h2>
+            <p>Try one comment at a time with the same trained model and threshold.</p>
+          </div>
+          <button id="datasetModeButton" class="secondary">Dataset testing</button>
+        </div>
+        <label for="manualText">Manual comment</label>
+        <textarea id="manualText" rows="4" placeholder="Type a comment to test..."></textarea>
+        <div class="manual-actions">
+          <label>
+            Threshold <strong id="manualThresholdValue">0.50</strong>
+            <input id="manualThreshold" type="range" min="0.3" max="0.9" value="0.5" step="0.01" />
+          </label>
+          <button id="testAnalyze">Analyze comment</button>
+        </div>
+        <section class="upload-panel">
+          <label for="datasetUpload">Upload dataset (CSV)</label>
+          <input id="datasetUpload" type="file" accept=".csv" />
+          <div class="manual-actions">
+            <button id="analyzeUpload" class="secondary">Analyze uploaded dataset</button>
+            <button id="scanEntireDataset">Scan through entire dataset</button>
+          </div>
+        </section>
+        <section id="manualResult" class="feed"></section>
+        <section id="scanReport" class="scan-report hidden"></section>
+      </section>
+    </main>
+
+    <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite" aria-busy="true">
+      <div class="loading-card">
+        <h2>Analyzing uploaded dataset</h2>
+        <p>Please wait while the model scans the CSV and prepares the report.</p>
+        <div class="loading-bar">
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

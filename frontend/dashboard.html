@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moderation Analytics</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Cyberbullying Detection System</a>
+      <nav>
+        <a href="/">Feed</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="page-shell dashboard-page">
+      <section class="dashboard-hero">
+        <div>
+          <h1>Analytics</h1>
+          <p>Track detection volume, model scores, history, and error analysis.</p>
+        </div>
+        <button id="refreshDashboard">Refresh</button>
+      </section>
+
+      <section id="analyticsCards" class="summary-grid"></section>
+
+      <section class="dashboard-grid">
+        <article class="panel metric-panel">
+          <h2>Model Metrics</h2>
+          <div id="metricChart" class="metric-chart"></div>
+          <div id="metricsTable"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Confusion Matrix</h2>
+          <div id="confusionMatrix"></div>
+          <div id="errorAnalysis" class="muted"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Severity Distribution</h2>
+          <div id="severityChart" class="mini-bars"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Confidence Bands</h2>
+          <div id="confidenceBands" class="mini-bars"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Threshold Impact</h2>
+          <div id="thresholdImpact" class="mini-bars"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Model Comparison</h2>
+          <div id="modelComparison"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Top Toxic Terms</h2>
+          <div id="toxicTerms" class="term-list"></div>
+        </article>
+
+        <article class="panel wide">
+          <h2>Moderation Actions</h2>
+          <div id="moderationActions" class="action-log"></div>
+        </article>
+
+        <article class="panel wide">
+          <h2>History</h2>
+          <div class="filters">
+            <select id="historyFilter">
+              <option value="all">All predictions</option>
+              <option value="toxic">Toxic only</option>
+              <option value="safe">Safe only</option>
+            </select>
+            <select id="historySort">
+              <option value="newest">Newest first</option>
+              <option value="highest">Highest confidence</option>
+              <option value="lowest">Lowest confidence</option>
+            </select>
+          </div>
+          <div id="historyLog" class="history-log"></div>
+          <button id="loadMoreHistory" class="secondary load-more">Load more</button>
+        </article>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
